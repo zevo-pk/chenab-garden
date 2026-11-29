@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eeede7">
+    <title>Chenab Garden · Ground-floor model</title>
+    <link rel="stylesheet" href="./styles.css?v=86b03245ec">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="project">
+          <span class="project-mark" aria-hidden="true"></span>
+          <span>Chenab Garden</span>
+        </div>
+        <div class="revision" id="revision" aria-live="polite">Connecting to model</div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="page-heading">
+        <h1>Ground-floor model</h1>
+        <div class="view-picker" role="group" aria-label="Model view">
+          <button type="button" data-mode="services" aria-pressed="true">Trade coordination</button>
+          <button type="button" data-mode="interior" aria-pressed="false">Interior</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <section class="viewer" aria-label="Interactive 3D model">
+          <div class="viewport" id="viewport" aria-busy="true">
+            <div class="canvas-layer" id="canvas-layer"></div>
+            <p class="viewer-message" id="viewer-message" role="status">Loading ground floor…</p>
+            <div class="camera-tools" role="group" aria-label="Camera controls">
+              <button type="button" data-camera="overview">Overview</button>
+              <button type="button" data-camera="plan">Top view</button>
+              <button type="button" id="walk-toggle" aria-pressed="false" hidden disabled>Walk</button>
+            </div>
+            <div class="walk-pad" id="walk-pad" role="group" aria-label="Walking controls" hidden>
+              <svg width="0" height="0" aria-hidden="true"><symbol id="walk-arrow" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+              <button type="button" data-move="forward" aria-label="Move forward"><svg aria-hidden="true"><use href="#walk-arrow"/></svg></button>
+              <button type="button" data-move="left" aria-label="Move left"><svg aria-hidden="true"><use href="#walk-arrow"/></svg></button>
+              <button type="button" data-move="back" aria-label="Move backward"><svg aria-hidden="true"><use href="#walk-arrow"/></svg></button>
+              <button type="button" data-move="right" aria-label="Move right"><svg aria-hidden="true"><use href="#walk-arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="viewer-footer">
+            <span id="view-label">Trade coordination</span>
+            <span id="orbit-hint">Drag to orbit <span class="separator">·</span> Scroll or pinch to zoom</span>
+            <span id="walk-hint" hidden>Drag to look <span class="separator">·</span> <span class="walk-keyboard">WASD or arrows to move</span><span class="walk-touch">Hold an arrow to move</span></span>
+          </div>
+        </section>
+
+        <aside class="controls" aria-label="Model controls">
+          <div class="control-section">
+            <label class="section-heading" for="room">Go to a room</label>
+            <select id="room" disabled>
+              <option value="">Choose a room</option>
+            </select>
+          </div>
+
+          <div class="control-section">
+            <h2 class="section-heading">Visible layers</h2>
+            <div class="layer-list">
+              <label><span class="swatch shell"></span><span>Structure</span><input type="checkbox" data-layer="structure" checked></label>
+              <label><span class="swatch ceiling"></span><span>Ceilings</span><input type="checkbox" data-layer="ceiling"></label>
+              <label><span class="swatch furnishings"></span><span>Finishes &amp; furniture</span><input type="checkbox" data-layer="furnishings"></label>
+              <label><span class="swatch electrical"></span><span>Electrical routes</span><input type="checkbox" data-layer="electrical" checked></label>
+              <label><span class="swatch water"></span><span>Water &amp; appliance waste</span><input type="checkbox" data-layer="water" checked></label>
+              <label><span class="swatch drainage"></span><span>Drainage &amp; sewer</span><input type="checkbox" data-layer="drainage" checked></label>
+              <label><span class="swatch fixtures"></span><span>Trade fixtures</span><input type="checkbox" data-layer="fixtures" checked></label>
+              <label><span class="swatch references"></span><span>Drawing fixture references</span><input type="checkbox" data-layer="references"></label>
+              <label><span class="swatch gates"></span><span>Closed gates</span><input type="checkbox" data-layer="gates"></label>
+            </div>
+          </div>
+
+          <div class="control-section cutaway">
+            <label class="cut-toggle"><span class="section-heading">Wall cutaway</span><input type="checkbox" id="cut-enabled" checked></label>
+            <label class="range-label" for="cut-height">Cut height <output id="height-display" for="cut-height">1.45 m</output></label>
+            <input type="range" id="cut-height" min="0.55" max="3.8" step="0.05" value="1.45">
+          </div>
+          <p class="trade-note" id="trade-note">Modelled service routes are for coordination and site verification.</p>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="./viewer.js?v=8dc0ca8d3c"></script>
+  </body>
+</html>
