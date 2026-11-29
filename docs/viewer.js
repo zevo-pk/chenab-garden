@@ -348,6 +348,7 @@ async function checkRevision() {
       current = next;
       scene.add(next.root);
       updateRooms(manifest.rooms);
+      document.dispatchEvent(new CustomEvent('chenab-model-loaded', { detail: manifest }));
       syncControls();
       applyPose();
       setMessage('');

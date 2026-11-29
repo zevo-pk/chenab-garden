@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#eeede7">
     <title>Chenab Garden · Ground-floor model</title>
-    <link rel="stylesheet" href="./styles.css?v=86b03245ec">
+    <link rel="stylesheet" href="./styles.css?v=09cd57bcea">
     <script type="importmap">
       {
         "imports": {
@@ -22,7 +22,10 @@
           <span class="project-mark" aria-hidden="true"></span>
           <span>Chenab Garden</span>
         </div>
-        <div class="revision" id="revision" aria-live="polite">Connecting to model</div>
+        <div class="masthead-meta">
+          <a class="feedback-link" href="#feedback">Give feedback</a>
+          <div class="revision" id="revision" aria-live="polite">Connecting to model</div>
+        </div>
       </div>
     </header>
 
@@ -91,7 +94,37 @@
           <p class="trade-note" id="trade-note">Modelled service routes are for coordination and site verification.</p>
         </aside>
       </div>
+      <section class="feedback" id="feedback" aria-labelledby="feedback-heading">
+        <div class="feedback-intro">
+          <h2 id="feedback-heading">Give feedback</h2>
+          <p>Choose an area and tell us what you like or what you’d change.</p>
+          <p class="feedback-private">Your name and note go to the project owner.</p>
+        </div>
+        <form class="feedback-form" id="feedback-form" method="post"
+              data-endpoint="https://chenab-garden-feedback.123456abcde.workers.dev/feedback">
+          <div class="feedback-fields">
+            <label for="feedback-area">Area
+              <select id="feedback-area" name="area" required>
+                <option value="Whole project">Whole project</option>
+                <option value="Other area">Other area</option>
+              </select>
+            </label>
+            <label for="feedback-author">Your name
+              <input id="feedback-author" name="author" autocomplete="name" maxlength="100" required>
+            </label>
+          </div>
+          <label for="feedback-note">Your note</label>
+          <textarea id="feedback-note" name="note" rows="6" maxlength="4000"
+                    aria-describedby="feedback-count" required></textarea>
+          <div class="feedback-footer">
+            <button type="submit" id="feedback-send" disabled>Send feedback</button>
+            <span id="feedback-count" class="feedback-count">0 / 4000</span>
+          </div>
+          <p class="feedback-status" id="feedback-status" role="status"></p>
+        </form>
+      </section>
     </main>
-    <script type="module" src="./viewer.js?v=8dc0ca8d3c"></script>
+    <script type="module" src="./viewer.js?v=aee64ddefe"></script>
+    <script type="module" src="./feedback.js?v=c5a289155f"></script>
   </body>
 </html>
