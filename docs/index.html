@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#eeede7">
     <title>Chenab Garden · Ground-floor model</title>
-    <link rel="stylesheet" href="./styles.css?v=09cd57bcea">
+    <link rel="stylesheet" href="./styles.css?v=fc42d4cce9">
     <script type="importmap">
       {
         "imports": {
@@ -23,7 +23,7 @@
           <span>Chenab Garden</span>
         </div>
         <div class="masthead-meta">
-          <a class="feedback-link" href="#feedback">Give feedback</a>
+          <a class="discussion-link" href="#discussion">Discussion</a>
           <div class="revision" id="revision" aria-live="polite">Connecting to model</div>
         </div>
       </div>
@@ -63,7 +63,7 @@
           </div>
         </section>
 
-        <aside class="controls" aria-label="Model controls">
+        <aside class="controls" id="model-controls" aria-label="Model controls">
           <div class="control-section">
             <label class="section-heading" for="room">Go to a room</label>
             <select id="room" disabled>
@@ -93,38 +93,66 @@
           </div>
           <p class="trade-note" id="trade-note">Modelled service routes are for coordination and site verification.</p>
         </aside>
-      </div>
-      <section class="feedback" id="feedback" aria-labelledby="feedback-heading">
-        <div class="feedback-intro">
-          <h2 id="feedback-heading">Give feedback</h2>
-          <p>Choose an area and tell us what you like or what you’d change.</p>
-          <p class="feedback-private">Your name and note go to the project owner.</p>
-        </div>
-        <form class="feedback-form" id="feedback-form" method="post"
-              data-endpoint="https://chenab-garden-feedback.123456abcde.workers.dev/feedback">
-          <div class="feedback-fields">
-            <label for="feedback-area">Area
-              <select id="feedback-area" name="area" required>
+        <section class="discussion" id="discussion" aria-labelledby="discussion-heading" hidden>
+          <header class="discussion-header">
+            <div class="discussion-title">
+              <h2 id="discussion-heading" tabindex="-1">Project discussion</h2>
+              <button type="button" id="discussion-close">Model controls</button>
+            </div>
+            <p>Anyone with the site link can read this discussion.</p>
+            <label class="discussion-filter" for="discussion-filter">Show
+              <select id="discussion-filter">
+                <option value="">All areas</option>
                 <option value="Whole project">Whole project</option>
                 <option value="Other area">Other area</option>
               </select>
             </label>
-            <label for="feedback-author">Your name
-              <input id="feedback-author" name="author" autocomplete="name" maxlength="100" required>
-            </label>
+          </header>
+          <div class="discussion-log" id="discussion-log">
+            <div class="discussion-history">
+              <button type="button" id="discussion-earlier" hidden>Earlier messages</button>
+              <button type="button" id="discussion-latest" hidden>Back to latest</button>
+            </div>
+            <p id="discussion-empty" role="status">Loading messages…</p>
+            <ol class="discussion-messages" id="discussion-messages" aria-label="Discussion messages"></ol>
           </div>
-          <label for="feedback-note">Your note</label>
-          <textarea id="feedback-note" name="note" rows="6" maxlength="4000"
-                    aria-describedby="feedback-count" required></textarea>
-          <div class="feedback-footer">
-            <button type="submit" id="feedback-send" disabled>Send feedback</button>
-            <span id="feedback-count" class="feedback-count">0 / 4000</span>
+          <form class="discussion-composer" id="discussion-form" method="post"
+                data-endpoint="https://chenab-garden-feedback.123456abcde.workers.dev/discussion">
+            <div class="discussion-fields">
+              <label for="discussion-author">Your name
+                <input id="discussion-author" name="author" autocomplete="name" maxlength="100" required>
+              </label>
+              <label for="discussion-area">Area
+                <select id="discussion-area" name="area" required>
+                  <option value="Whole project">Whole project</option>
+                  <option value="Other area">Other area</option>
+                </select>
+              </label>
+            </div>
+            <label for="discussion-note">Message</label>
+            <textarea id="discussion-note" name="note" rows="3" maxlength="4000" required></textarea>
+            <div class="discussion-actions">
+              <p id="discussion-status" class="discussion-status" role="status"></p>
+              <button type="submit" class="discussion-primary" id="discussion-send" disabled>Post message</button>
+            </div>
+          </form>
+        </section>
+      </div>
+      <dialog class="discussion-dialog" id="discussion-delete" aria-labelledby="discussion-delete-heading">
+        <form id="discussion-delete-form" method="post">
+          <h2 id="discussion-delete-heading">Delete this message?</h2>
+          <label for="discussion-pin">Deletion PIN</label>
+          <input id="discussion-pin" type="password" inputmode="numeric" pattern="[0-9]{3}"
+                 minlength="3" maxlength="3" autocomplete="off" required>
+          <p id="discussion-delete-status" class="discussion-status" role="status"></p>
+          <div class="discussion-dialog-actions">
+            <button type="button" id="discussion-delete-cancel">Cancel</button>
+            <button type="submit" class="discussion-danger" id="discussion-delete-send">Delete message</button>
           </div>
-          <p class="feedback-status" id="feedback-status" role="status"></p>
         </form>
-      </section>
+      </dialog>
     </main>
     <script type="module" src="./viewer.js?v=aee64ddefe"></script>
-    <script type="module" src="./feedback.js?v=c5a289155f"></script>
+    <script type="module" src="./feedback.js?v=af9b01fe00"></script>
   </body>
 </html>
